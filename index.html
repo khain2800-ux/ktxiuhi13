@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Đăng nhập KTX IUH</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="iuh-header">
+    <img src="Logo_IUH.png" class="iuh-logo">
+    <div class="iuh-text">
+      <h1>TRƯỜNG ĐẠI HỌC CÔNG NGHIỆP TP. HỒ CHÍ MINH</h1>
+      <h2>PHÒNG QUẢN LÝ KÝ TÚC XÁ</h2>
+    </div>
+  </header>
+
+  <!-- FORM ĐĂNG NHẬP -->
+  <div class="login-container">
+    <h2>ĐĂNG NHẬP HỆ THỐNG KTX I13</h2>
+    <input type="text" id="username" placeholder="MSSV hoặc admin" autocomplete="username">
+    <input type="password" id="password" placeholder="Mật khẩu" autocomplete="current-password">
+
+  <!-- Honeypot: bots thường điền -->
+    <input type="text" id="hp_field" style="display:none" tabindex="-1" aria-hidden="true" autocomplete="off" />
+
+    <div class="captcha-box">
+      <canvas id="captchaCanvas" width="140" height="48"></canvas>
+      <input type="text" id="captchaInput" placeholder="Nhập mã xác thực">
+      <button type="button" onclick="generateCaptcha()">↻</button>
+    </div>
+
+  <button id="loginBtn" type="button" onclick="login()">Đăng nhập</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
