@@ -1,0 +1,462 @@
+body {
+  font-family: "Segoe UI", sans-serif;
+  background: #f2f6fb;
+  margin: 0;
+}
+
+/* ===== HEADER IUH ===== */
+.iuh-header {
+  display: flex;
+  align-items: center;
+  background: #e8edf3;
+  border-bottom: 4px solid #b30000;
+  padding: 10px 30px;
+  color: #001b4e;
+}
+.iuh-logo {
+  width: 80px;
+  height: auto;
+  margin-right: 20px;
+}
+.iuh-text h1 {
+  font-size: 20px;
+  margin: 0;
+  color: #002b73;
+  font-weight: 700;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.15);
+}
+.iuh-text h2 {
+  font-size: 18px;
+  margin: 5px 0 0;
+  color: #b30000;
+  font-weight: 700;
+}
+
+/* ===== FORM LOGIN ===== */
+.login-container {
+  background: white;
+  width: 400px;
+  margin: 50px auto;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(0,0,0,0.15);
+  text-align: center;
+}
+.login-container h2 {
+  color: #002b73;
+}
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+}
+button {
+  background: #002b73;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 16px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+button:hover { background: #163b99; }
+
+/* ===== CAPTCHA ===== */
+.captcha-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+#captchaCanvas {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #f9f9f9;
+}
+#captchaInput {
+  flex: 1;
+  margin: 0 8px;
+  text-align: center;
+}
+/* ====== PHẦN HÓA ĐƠN & BÁO VẮNG ====== */
+
+.section-box {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 25px auto;
+  width: 90%;
+  max-width: 900px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.section-box h3 {
+  color: #002b73;
+  font-weight: 700;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+.table thead {
+  background: #002b73;
+  color: white;
+}
+
+.table th, .table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: center;
+}
+
+.table tbody tr:hover {
+  background: #f4f8ff;
+  transition: 0.3s;
+}
+
+.btn-submit {
+  background: #002b73;
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.btn-submit:hover {
+  background: #0047b3;
+}
+
+/* Form báo vắng */
+.absent-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.absent-form input,
+.absent-form textarea {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 14px;
+}
+
+.status-approved {
+  color: green;
+  font-weight: 600;
+}
+.status-pending {
+  color: #e67e00;
+  font-weight: 600;
+}
+.stats-card {
+  background:#fff; border-radius:12px; padding:16px 18px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.08);
+  display:flex; flex-direction:column; gap:6px;
+}
+.stats-card h5 { margin:0; color:#002b73; font-size:14px; font-weight:700; }
+.stats-card .big { font-size:24px; font-weight:800; color:#001b4e; }
+.stats-card .sub { font-size:13px; color:#666; }
+.profile-photo img {
+  width: 120px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid #002b73;
+  display: block;
+  margin-bottom: 10px;
+}
+/* Nút hành động nhỏ gọn ở bảng quản lý phản ánh */
+#reports .table button {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  margin: 2px 0;
+}
+#reports .table button:hover { opacity: .9; }
+#reports .table button:nth-child(1) { background:#0d6efd; color:#fff; } /* Trả lời */
+#reports .table button:nth-child(2) { background:#28a745; color:#fff; } /* Xử lý/Để lại */
+#reports .table button:nth-child(3) { background:#dc3545; color:#fff; } /* Xóa */
+/* ===== Invoices UI polish ===== */
+.section-muted { background:#f8f9fb; }
+.title-with-icon { margin:0; }
+
+.flex-row {
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+}
+.filters { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.filters label { color:#445; font-size:14px; margin-right:2px; }
+
+.card {
+  background:#fff; border-radius:12px; padding:16px; margin:14px 0;
+  box-shadow:0 6px 14px rgba(0,0,0,.06);
+}
+
+/* Form grid 2 cột, co xuống 1 cột trên mobile */
+.form-grid {
+  display:grid; grid-template-columns: repeat(2, minmax(260px, 1fr)); gap:14px;
+}
+@media (max-width: 720px){ .form-grid { grid-template-columns: 1fr; } }
+
+.form-item { display:flex; flex-direction:column; gap:6px; }
+.form-item label { font-weight:600; color:#002b73; }
+.form-item input {
+  border:1px solid #cfd6e4; border-radius:10px; padding:10px 12px; font-size:15px;
+  outline:none; transition:border .15s, box-shadow .15s; background:#fbfdff;
+}
+.form-item input:focus {
+  border-color:#4c7ef5; box-shadow:0 0 0 3px rgba(76,126,245,.18);
+}
+
+.form-actions { grid-column:1 / -1; display:flex; gap:10px; }
+
+.btn { border:none; border-radius:10px; padding:10px 14px; cursor:pointer; font-weight:600; }
+.btn-primary { background:#0d3b8b; color:#fff; }
+.btn-primary:hover { background:#0f4aac; }
+.btn-ghost { background:#eef3ff; color:#294579; }
+.btn-ghost:hover { background:#e2ebff; }
+
+/* Table wrapping & style */
+.table-wrap { overflow:auto; border-radius:10px; }
+.table {
+  width:100%; border-collapse:separate; border-spacing:0; font-size:14px;
+}
+.table thead th {
+  position:sticky; top:0; z-index:1; background:#0d3b8b; color:#fff;
+  text-align:center; padding:10px; font-weight:700;
+}
+.table td, .table th {
+  border-bottom:1px solid #e8eef7; padding:10px; text-align:center;
+}
+.table tbody tr:nth-child(odd) { background:#fbfdff; }
+.table tbody tr:hover { background:#f3f7ff; }
+
+.table-invoice td:nth-child(2),
+.table-invoice td:nth-child(3),
+.table-invoice td:nth-child(4),
+.table-invoice td:nth-child(5),
+.table-invoice td:nth-child(7),
+.table-invoice td:nth-child(8),
+.table-invoice td:nth-child(9),
+.table-invoice td:nth-child(10) {
+  text-align:right; font-variant-numeric: tabular-nums;
+}
+
+.table-invoice td:last-child button {
+  margin:0 2px; padding:6px 8px; border-radius:8px;
+}
+.table-invoice td:last-child button:nth-child(1){ background:#ffecb5; }
+.table-invoice td:last-child button:nth-child(2){ background:#ffd7d7; }
+.table-invoice td:last-child button:hover { filter:brightness(.95); }
+.file-chip {
+  display:inline-block; padding:4px 8px; border-radius:999px;
+  background:#eef3ff; color:#294579; font-size:12px; margin:2px;
+}
+/* ====== Hồ sơ sinh viên ====== */
+.profile-wrap{
+  display:grid;
+  grid-template-columns: 300px 1fr;
+  gap:24px;
+  align-items:start;
+  width: 95%;
+  margin: 0 auto;
+}
+
+.profile-card{
+  background:#fff;
+  border:3px solid #0b1736;          /* viền đậm như mockup */
+  border-radius:12px;
+  padding:18px;
+  box-shadow:0 6px 14px rgba(0,0,0,.06);
+}
+
+.photo-card{
+  display:flex; flex-direction:column; align-items:center; gap:12px;
+}
+.photo-box{
+  width: 220px; height: 294px;       /* tỉ lệ 3:4 */
+  border:3px solid #0b1736;
+  border-radius:8px;
+  overflow:hidden;
+  background:#f6f8ff;
+}
+.photo-box img{
+  width:100%; height:100%; object-fit:cover;
+}
+
+.upload-btn{
+  display:inline-block;
+  background:#0d3b8b; color:#fff;
+  padding:8px 12px; border-radius:10px; cursor:pointer;
+  font-weight:600;
+}
+.upload-btn input{ display:none; }
+.hint{ color:#666; font-size:12px; }
+
+.info-card .card-title{
+  font-size:18px; font-weight:800; letter-spacing:.3px;
+  margin-bottom:12px; color:#0b1736;
+}
+
+.info-form{
+  display:grid;
+  grid-template-columns: 160px 1fr;
+  gap:10px 14px;
+}
+.info-form label{
+  font-weight:600; color:#0b1736; padding-top:8px;
+}
+.info-form input{
+  border:1px solid #cfd6e4; border-radius:10px;
+  padding:10px 12px; font-size:15px; background:#fbfdff;
+  outline:none; transition:border .15s, box-shadow .15s;
+}
+.info-form input:focus{
+  border-color:#4c7ef5; box-shadow:0 0 0 3px rgba(76,126,245,.18);
+}
+
+.form-actions{ margin-top:14px; }
+.form-actions .btn{ border:none; border-radius:10px; padding:10px 14px; cursor:pointer; font-weight:700; }
+.form-actions .btn.btn-primary{ background:#0d3b8b; color:#fff; }
+.form-actions .btn.btn-primary:hover{ background:#0f4aac; }
+
+/* Responsive */
+@media (max-width: 900px){
+  .profile-wrap{ grid-template-columns: 1fr; }
+  .photo-card{ align-items:center; }
+  .info-form{ grid-template-columns: 1fr; }
+  .info-form label{ padding-top:0; }
+}
+
+/*Update thong tin sv
+/* ===== Căn giữa cụm ảnh + thông tin theo chiều dọc màn hình ===== */
+#info{
+  /* biến tab #info thành flex-container để canh giữa */
+  display: flex;
+  min-height: calc(100vh - 180px); /* trừ phần header + thanh tabs (có thể chỉnh 160-220 tuỳ layout) */
+}
+#info .profile-wrap{
+  margin: auto;                 /* căn giữa cả theo trục ngang + dọc bên trong #info */
+  width: min(1040px, 95%);      /* thu gọn bề ngang tổng thể */
+}
+
+/* ===== Làm khung thông tin hẹp hơn một chút ===== */
+.profile-wrap{
+  /* Ảnh 300px + thông tin tối đa 640px (trước là full 1fr) */
+  grid-template-columns: 300px min(640px, 100%);
+  gap: 24px;
+}
+
+/* Tinh chỉnh card thông tin cho gọn hơn */
+.info-card{
+  max-width: 640px;
+  padding: 16px;                /* bớt padding 1 chút */
+}
+.info-card .info-form{
+  grid-template-columns: 150px 1fr; /* nhãn 150px, input phần còn lại */
+}
+
+/* Ảnh thẻ giữ tỉ lệ 3:4 như cũ (tham khảo) */
+.photo-box{
+  width: 220px; 
+  height: 294px; 
+}
+
+/* ===== Responsive: về 1 cột trên màn nhỏ ===== */
+@media (max-width: 900px){
+  #info{ min-height: auto; }     /* bỏ yêu cầu cao tối thiểu trên mobile để tránh thừa khoảng trắng */
+  .profile-wrap{
+    width: 94%;
+    grid-template-columns: 1fr;  /* 1 cột: ảnh trên, thông tin dưới */
+  }
+  .info-card{ max-width: 560px; margin: 0 auto; }
+}
+
+/* Đẩy khối INFO xuống dưới một nhịp so với thanh tabs và căn GIỮA */
+.tabs + #info{
+  margin-top: 20px;            /* tạo khoảng cách tách khỏi thanh tabs */
+}
+
+#info{
+  display: flex;
+  justify-content: center;     /* căn giữa theo chiều ngang */
+  align-items: center;         /* căn giữa theo chiều dọc trong phần còn lại của trang */
+  min-height: calc(100vh - 240px);  /* đủ cao để khối nằm giữa màn hình (trừ header + tabs) */
+  padding: 24px 0 48px;        /* thêm đệm trên/dưới cho thoáng */
+}
+
+/* Giới hạn bề rộng tổng thể, để khối nằm gọn giữa màn hình */
+#info .profile-wrap{
+  width: min(980px, 92%);      /* <= giảm bề ngang tổng thể */
+  margin: 0 auto;
+}
+
+/* Thu nhỏ khung thông tin một chút để cân đối với khung ảnh */
+.info-card{
+  max-width: 620px;            /* nhỏ hơn trước một nhịp */
+  padding: 16px;
+}
+
+/* Ngắn lại theo CHIỀU RỘNG để không sát mép phải */
+#info .info-form input{
+  max-width: 94%;            /* rút bớt độ dài của ô */
+  justify-self: start;       /* bám về bên trái cột input */
+}
+
+/* (tuỳ chọn) bo nhỏ hơn cho cảm giác gọn gàng */
+#info .info-form input{
+  border-radius: 8px;        /* trước 10px */
+}
+
+/*CẬP NHẬT GIAO DIỆN SINH VIÊN
+/* ===== Header chung (SV & Admin) ===== */
+.app-header{
+  background:#0056b3;
+  color:#fff;
+  padding:12px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.btn-logout{
+  background:#062e6f;
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  padding:8px 14px;
+  cursor:pointer;
+}
+.btn-logout:hover{ filter:brightness(.95); }
+
+/* ===== Tabs kiểu admin cho cả SV ===== */
+.tabs{
+  background:#fff;
+  padding:10px;
+  display:flex;
+  gap:8px;
+  border-bottom:2px solid #ddd;
+}
+.tab-btn{
+  padding:8px 14px;
+  border:none;
+  border-radius:8px;
+  background:#e9ecef;
+  color:#0b1736;
+  cursor:pointer;
+}
+.tab-btn.active{ background:#0056b3; color:#fff; }
+.tab-btn:disabled{ opacity:.55; cursor:not-allowed; }

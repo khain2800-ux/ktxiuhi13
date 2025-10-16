@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Trang sinh viên</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h2>👨‍🎓 SINH VIÊN KÝ TÚC XÁ</h2>
+    <button class="btn-logout" onclick="logout()">Đăng xuất</button>
+  </header>
+
+<div class="tabs">
+  <button class="tab-btn" onclick="openTab('info', this)">Thông tin cá nhân</button>
+  <button class="tab-btn" onclick="openTab('absence', this)">Báo vắng</button>
+  <button class="tab-btn" onclick="openTab('report', this)">Phản ánh</button>
+  <button class="tab-btn" onclick="openTab('invoice', this)">Hóa đơn</button>
+  <button class="tab-btn" onclick="openTab('activityReg', this)">Đăng ký hoạt động</button>
+  <button class="tab-btn" onclick="openTab('changePwd', this)">Đổi mật khẩu</button>
+</div>
+
+
+  <div id="info" class="tab-content">
+  <div class="profile-wrap">
+    <!-- ẢNH THẺ -->
+    <div class="profile-card photo-card">
+      <div class="photo-box">
+        <img id="studentPhoto" src="" alt="Ảnh sinh viên">
+      </div>
+      <label class="upload-btn">
+        <input type="file" id="photoInput" accept="image/*" onchange="uploadPhoto(event)">
+        Chọn ảnh thẻ
+      </label>
+      <small class="hint">Tỉ lệ 3:4 • JPG/PNG</small>
+    </div>
+
+    <!-- THÔNG TIN -->
+    <div class="profile-card info-card">
+      <div class="card-title">Thông tin sinh viên</div>
+      <div id="studentInfo" class="info-form"></div>
+      <div class="form-actions">
+        <button class="btn btn-primary" onclick="updateStudentInfo()">💾 Lưu thông tin</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div id="absence" class="tab-content">
+  <div class="section-box">
+    <h3>📅 Gửi báo vắng</h3>
+
+    <div class="absent-form">
+      <!-- Đổi id về đúng tên gốc -->
+      <input type="date" id="start">
+      <input type="date" id="end">
+      <textarea id="reason" placeholder="Lý do vắng"></textarea>
+      <button class="btn-submit" onclick="submitAbsence()">📨 Gửi đơn</button>
+    </div>
+
+    <!-- Giữ nguyên bảng, chỉ đổi id tbody -->
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Bắt đầu</th>
+          <th>Kết thúc</th>
+          <th>Lý do</th>
+          <th>Trạng thái</th>
+          <th>Thao tác</th>
+        </tr>
+      </thead>
+      <tbody id="absenceHistory">
+        <!-- Dữ liệu báo vắng sẽ được JS thêm tự động -->
+      </tbody>
+    </table>
+  </div>
+</div>
+<div id="activityReg" class="tab-content">
+  <div class="section-box">
+    <h3>📝 Đăng ký hoạt động</h3>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Tiêu đề</th>
+            <th>Đã đăng ký / Giới hạn</th>
+            <th>Hạn đăng ký</th>
+            <th>Thời gian</th>
+            <th>Đăng ký</th>
+          </tr>
+        </thead>
+        <tbody id="activityStudentTable"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+  <div id="report" class="tab-content">
+    <h3>🛠️ Gửi phản ánh</h3>
+    <textarea id="reportContent" placeholder="Nhập nội dung..."></textarea>
+    <button onclick="submitReport()">Gửi phản ánh</button>
+    <div id="reportHistory"></div>
+  </div>
+  <div id="studentNotice" class="tab-content">
+  <h3>📢 Thông báo mới</h3>
+  <div id="noticeList"></div>
+</div>
+  <div id="invoice" class="tab-content">
+  <div class="section-box">
+    <h3>💡 Hóa đơn điện nước</h3>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Phòng</th>
+          <th>Điện cũ</th>
+          <th>Điện mới</th>
+          <th>Tiêu thụ</th>
+          <th>Tiền điện</th>
+          <th>Nước cũ</th>
+          <th>Nước mới</th>
+          <th>Tiêu thụ</th>
+          <th>Tiền nước</th>
+          <th>Tổng</th>
+          <th>Ngày</th>
+        </tr>
+      </thead>
+
+      <tbody id="invoiceTable">
+        <!-- Dữ liệu hóa đơn -->
+      </tbody>
+    </table>
+  </div>
+</div>
+  <!-- ✅ Tab Đổi mật khẩu cho sinh viên -->
+<div id="changePwd" class="tab-content">
+  <div class="section-box" style="max-width:560px">
+    <h3>🔐 Đổi mật khẩu</h3>
+    <div class="absent-form">
+      <input type="password" id="svOldPwd" placeholder="Mật khẩu hiện tại" autocomplete="current-password">
+      <input type="password" id="svNewPwd" placeholder="Mật khẩu mới (≥ 6 ký tự)" autocomplete="new-password">
+      <input type="password" id="svNewPwd2" placeholder="Nhập lại mật khẩu mới" autocomplete="new-password">
+      <button class="btn-submit" onclick="changePassword('student')">💾 Cập nhật</button>
+    </div>
+    <small class="hint">Gợi ý: dùng mật khẩu khác MSSV, khác 123456 để an toàn hơn.</small>
+  </div>
+</div>
+
+  <script src="app.js"></script>
+</body>
+</html>

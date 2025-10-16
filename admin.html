@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Trang quản lý KTX</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f8f9fa; }
+    header {
+      background: #0056b3;
+      color: white;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .tabs {
+      background: white;
+      padding: 10px;
+      display: flex;
+      gap: 6px;
+      border-bottom: 2px solid #ddd;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 5px;
+      background: #e9ecef;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #0056b3;
+      color: white;
+    }
+    .tab-content {
+      display: none;
+      padding: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: center;
+    }
+    th { background: #0056b3; color: white; }
+    .duyet { background: #28a745; color: white; border: none; padding: 5px 8px; border-radius: 5px; }
+    .tuchoi { background: #dc3545; color: white; border: none; padding: 5px 8px; border-radius: 5px; }
+    #badge {
+      background: red;
+      color: white;
+      font-size: 12px;
+      border-radius: 50%;
+      padding: 2px 6px;
+      position: relative;
+      top: -8px;
+      left: -5px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>🏫 HỆ THỐNG QUẢN LÝ KTX I13</h2>
+    <button onclick="logout()">Đăng xuất</button>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="openTab('students', this)">Sinh viên</button>
+    <button class="tab-btn" onclick="openTab('invoices', this)">Hóa đơn</button>
+    <button class="tab-btn" onclick="openTab('absences', this)">Báo vắng <span id="badge"></span></button>
+    <button class="tab-btn" onclick="openTab('reports', this)">Phản ánh</button>
+    <button class="tab-btn" onclick="openTab('stats', this)">Thống kê</button>
+    <button class="tab-btn" onclick="openTab('activities', this)">Hoạt động</button>
+    <button class="tab-btn" onclick="openTab('changePwdAdmin', this)">Đổi mật khẩu</button>
+  </div>
+
+  <!-- SINH VIÊN -->
+  <div id="students" class="tab-content" style="display:block">
+  <h3>👨‍🎓 Quản lý sinh viên</h3>
+
+  <div style="margin-bottom: 10px;">
+    <button onclick="addAccount()">➕ Thêm tài khoản sinh viên</button>
+    <input type="text" id="searchInput" placeholder="Nhập từ khóa..." oninput="searchStudent()">
+    <select id="searchType" onchange="searchStudent()">
+      <option value="all">Tất cả</option>
+      <option value="id">MSSV</option>
+      <option value="name">Họ tên</option>
+      <option value="room">Phòng</option>
+    </select>
+    <button onclick="exportStudentsExcel()">📤 Xuất Excel</button>
+  </div>
+
+  <div id="studentList"></div>
+</div>
+  <!-- HÓA ĐƠN -->
+  <div id="invoices" class="tab-content">
+  <div class="section-box section-muted">
+    <div class="flex-row">
+      <h3 class="title-with-icon">💡 Quản lý hóa đơn điện nước</h3>
+
+      <div class="filters">
+        <label>Tháng</label>
+        <select id="filterMonth" onchange="renderInvoiceList()">
+          <option value="all">Tất cả</option>
+          <option>1</option><option>2</option><option>3</option><option>4</option>
+          <option>5</option><option>6</option><option>7</option><option>8</option>
+          <option>9</option><option>10</option><option>11</option><option>12</option>
+        </select>
+
+        <label>Năm</label>
+        <select id="filterYear" onchange="renderInvoiceList()">
+          <option value="all">Tất cả</option>
+        </select>
+
+        <button class="btn btn-primary" onclick="exportInvoicesExcel()">📤 Xuất Excel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form tạo hóa đơn -->
+  <form class="card form-grid" onsubmit="event.preventDefault(); createInvoice();">
+    <div class="form-item">
+      <label for="room">Phòng</label>
+      <input type="number" id="room" placeholder="VD: 203" min="1" required>
+    </div>
+
+    <div class="form-item">
+      <label for="elecOld">Chỉ số điện cũ (kWh)</label>
+      <input type="number" id="elecOld" placeholder="VD: 1200" step="0.01" required>
+    </div>
+
+    <div class="form-item">
+      <label for="elecNew">Chỉ số điện mới (kWh)</label>
+      <input type="number" id="elecNew" placeholder="VD: 1280" step="0.01" required>
+    </div>
+
+    <div class="form-item">
+      <label for="waterOld">Chỉ số nước cũ (m³)</label>
+      <input type="number" id="waterOld" placeholder="VD: 300" step="0.01" required>
+    </div>
+
+    <div class="form-item">
+      <label for="waterNew">Chỉ số nước mới (m³)</label>
+      <input type="number" id="waterNew" placeholder="VD: 312" step="0.01" required>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">➕ Tạo hóa đơn</button>
+      <button class="btn btn-ghost" type="button"
+        onclick="document.querySelectorAll('#room,#elecOld,#elecNew,#waterOld,#waterNew').forEach(i=>i.value='')">
+        🧹 Xóa nhập
+      </button>
+    </div>
+  </form>
+
+  <!-- Bảng hóa đơn -->
+  <div class="card">
+    <div class="table-wrap">
+      <table class="table table-invoice">
+        <thead>
+          <tr>
+            <th>Phòng</th>
+            <th>Điện cũ</th>
+            <th>Điện mới</th>
+            <th>Tiêu thụ</th>
+            <th>Tiền điện</th>
+            <th>Nước cũ</th>
+            <th>Nước mới</th>
+            <th>Tiêu thụ</th>
+            <th>Tiền nước</th>
+            <th>Tổng</th>
+            <th>Ngày</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody id="invoiceList"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- HOẠT ĐỘNG -->
+<div id="activities" class="tab-content">
+  <h3>🗓️ Quản lý hoạt động</h3>
+
+  <!-- Form tạo hoạt động (KHÔNG upload) -->
+  <form class="card form-grid" onsubmit="event.preventDefault(); createActivity();">
+    <div class="form-item">
+      <label for="actTitle">Tiêu đề</label>
+      <input type="text" id="actTitle" placeholder="VD: Hiến máu tình nguyện" required>
+    </div>
+    <div class="form-item">
+      <label for="actDesc">Mô tả</label>
+      <input type="text" id="actDesc" placeholder="Mô tả ngắn (tùy chọn)">
+    </div>
+    <div class="form-item">
+      <label for="actCap">Số lượng tối đa</label>
+      <input type="number" id="actCap" min="1" required>
+    </div>
+    <div class="form-item">
+      <label for="actDeadline">Hạn đăng ký</label>
+      <input type="datetime-local" id="actDeadline" required>
+    </div>
+    <div class="form-item">
+      <label for="actStart">Bắt đầu</label>
+      <input type="datetime-local" id="actStart">
+    </div>
+    <div class="form-item">
+      <label for="actEnd">Kết thúc</label>
+      <input type="datetime-local" id="actEnd">
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">➕ Tạo hoạt động</button>
+      <button class="btn btn-ghost" type="button"
+        onclick="document.querySelectorAll('#actTitle,#actDesc,#actCap,#actDeadline,#actStart,#actEnd').forEach(i=>i.value='')">
+        🧹 Xóa nhập
+      </button>
+    </div>
+  </form>
+
+  <!-- Bảng hoạt động (KHÔNG cột File) -->
+  <div class="card">
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Tiêu đề</th>
+            <th>Đã đăng ký / Giới hạn</th>
+            <th>Hạn đăng ký</th>
+            <th>Thời gian</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody id="activityAdminTable"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<!-- ✅ Tab Đổi mật khẩu cho quản lý -->
+<div id="changePwdAdmin" class="tab-content">
+  <div class="section-box" style="max-width:560px">
+    <h3>🔐 Đổi mật khẩu (Quản lý)</h3>
+    <div class="absent-form">
+      <input type="password" id="adOldPwd" placeholder="Mật khẩu hiện tại" autocomplete="current-password">
+      <input type="password" id="adNewPwd" placeholder="Mật khẩu mới (≥ 6 ký tự)" autocomplete="new-password">
+      <input type="password" id="adNewPwd2" placeholder="Nhập lại mật khẩu mới" autocomplete="new-password">
+      <button class="btn-submit" onclick="changePassword('admin')">💾 Cập nhật</button>
+    </div>
+    <small class="hint">Sau khi đổi mật khẩu, bạn vẫn ở phiên hiện tại.</small>
+  </div>
+</div>
+
+  <!-- BÁO VẮNG -->
+<div id="absences" class="tab-content">
+  <h3>📅 Danh sách đơn báo vắng</h3>
+  <div class="section-box" style="max-width: 900px;">
+    <div class="absent-form" style="flex-direction: row; align-items: center; gap: 10px;">
+      <label for="absFrom"><b>Từ ngày:</b></label>
+      <input type="date" id="absFrom">
+      <label for="absTo"><b>Đến ngày:</b></label>
+      <input type="date" id="absTo">
+      <button class="btn-submit" onclick="applyAbsenceFilter()">Lọc</button>
+      <button class="btn-submit" onclick="clearAbsenceFilter()">Xóa lọc</button>
+    </div>
+    <div id="absenceFilterInfo" style="margin-top:8px;color:#555;"></div>
+  </div>
+  <div id="absenceManage"></div>
+</div>
+  <!-- PHẢN ÁNH -->
+  <div id="reports" class="tab-content">
+    <h3>🛠️ Xử lý phản ánh</h3>
+    <div id="reportList"></div>
+  </div>
+
+  <!-- THỐNG KÊ -->
+  <div id="stats" class="tab-content">
+  <h3>📊 Báo cáo thống kê</h3>
+  <!-- Bộ lọc thời gian -->
+  <div class="section-box" style="max-width: 900px;">
+    <div class="absent-form" style="flex-direction: row; align-items:center; gap:10px;">
+      <label for="statsFrom"><b>Từ ngày:</b></label>
+      <input type="date" id="statsFrom">
+      <label for="statsTo"><b>Đến ngày:</b></label>
+      <input type="date" id="statsTo">
+      <button class="btn-submit" onclick="renderStats()">Lọc</button>
+      <button class="btn-submit" onclick="clearStatsFilter()">Xóa lọc</button>
+    </div>
+  </div>
+
+  <!-- Thẻ thống kê -->
+  <div id="statsCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px; padding:0 20px 10px 20px;"></div>
+
+  <!-- Bảng chi tiết -->
+  <div class="section-box" style="max-width: 1100px;">
+    <h4 style="margin:0 0 10px 0;">👥 Sinh viên có báo vắng trong khoảng</h4>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>MSSV</th>
+          <th>Họ tên</th>
+          <th>Phòng</th>
+          <th>Số đơn</th>
+          <th>Khoảng vắng</th>
+        </tr>
+      </thead>
+      <tbody id="statsAbsenceTable"></tbody>
+    </table>
+  </div>
+</div>
+
+
+  <script src="app.js"></script>
+  <script>
+    // Tự load khi admin vào
+ // Mở tab
+function openTab(id, btn) {
+  // Ẩn tất cả tab
+  document.querySelectorAll(".tab-content").forEach(t => t.style.display = "none");
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+
+  // Hiển thị tab được click
+  btn.classList.add("active");
+  document.getElementById(id).style.display = "block";
+
+  // Render dữ liệu theo tab
+  if (id === "students") renderStudentList();
+  if (id === "absences") { renderAbsenceAdmin(); updateBadge(); }
+  if (id === "invoices") renderInvoiceList();
+  if (id === "stats") renderStats();
+  if (id === "reports") renderReportAdmin();
+  if (id === "activities") renderActivityAdmin();
+
+}
+
+// Khi load admin
+window.onload = function () {
+  const user = JSON.parse(localStorage.getItem("currentUser"));
+  if (!user || user.role !== "admin") {
+    alert("Vui lòng đăng nhập lại với quyền quản lý!");
+    location.href = "index.html";
+    return;
+  }
+
+  // Render tất cả dữ liệu cần thiết
+  renderStudentList();
+  renderAbsenceAdmin();
+  updateBadge();
+  renderInvoiceList(); // ✅ đảm bảo Hóa đơn hiển thị ngay
+  renderStats();
+
+  // Mặc định mở tab đầu tiên (students)
+  const firstTab = document.querySelector(".tab-btn");
+  if (firstTab) firstTab.click();
+};
+
+    // Cập nhật badge đỏ
+    function updateBadge() {
+      const abs = JSON.parse(localStorage.getItem("absences")) || [];
+      const waiting = abs.filter(a => a.status === "⏳ Chờ duyệt").length;
+      const badge = document.getElementById("badge");
+      badge.style.display = waiting > 0 ? "inline-block" : "none";
+      badge.textContent = waiting;
+    }
+  </script>
+</body>
+</html>
